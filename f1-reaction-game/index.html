@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Telemetry: Reaction Time Test</title>
+    <!-- Modern typography for telemetry and UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="red-accent">F1</span> TELEMETRY
+            </div>
+            <div class="status-badge" id="system-status">
+                <span class="status-dot green"></span> SYSTEM: READY
+            </div>
+        </header>
+
+        <!-- Main Display / Lights Gantry -->
+        <main class="gantry-section">
+            <div class="gantry-girder"></div>
+            <div class="gantry-lights" id="gantry-lights">
+                <!-- Pod 1 -->
+                <div class="light-pod" id="pod-0">
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                </div>
+                <!-- Pod 2 -->
+                <div class="light-pod" id="pod-1">
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                </div>
+                <!-- Pod 3 -->
+                <div class="light-pod" id="pod-2">
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                </div>
+                <!-- Pod 4 -->
+                <div class="light-pod" id="pod-3">
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                </div>
+                <!-- Pod 5 -->
+                <div class="light-pod" id="pod-4">
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                    <div class="led led-red"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Interactive Reaction Screen -->
+        <section class="screen-section">
+            <div class="reaction-screen" id="click-zone">
+                <div class="screen-content" id="screen-instruction">
+                    <div class="icon-pulse">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2>CLICK OR PRESS SPACEBAR TO READY</h2>
+                    <p class="subtitle">React as fast as possible when all red lights go out!</p>
+                </div>
+                <div class="screen-result hidden" id="screen-result">
+                    <div class="result-value"><span id="ms-value">000</span><span class="ms-unit">ms</span></div>
+                    <div class="driver-grade" id="driver-grade">APEX PREDATOR</div>
+                    <div class="tip-text" id="result-tip">Press spacebar or click to try again</div>
+                </div>
+                <div class="screen-penalty hidden" id="screen-penalty">
+                    <div class="penalty-title">JUMP START</div>
+                    <div class="penalty-subtitle">YOU STARTED BEFORE THE LIGHTS WENT OUT!</div>
+                    <div class="tip-text">Press spacebar or click to restart sequence</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Telemetry Stats & Dashboard -->
+        <section class="dashboard-grid">
+            <!-- Stats Panel -->
+            <div class="panel stats-panel">
+                <h3 class="panel-title">SESSION METRICS</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">LATEST TIME</div>
+                        <div class="stat-value" id="stat-latest">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">BEST TIME</div>
+                        <div class="stat-value red-accent" id="stat-best">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">AVERAGE (5)</div>
+                        <div class="stat-value" id="stat-avg">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">ATTEMPTS</div>
+                        <div class="stat-value" id="stat-attempts">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telemetry Chart -->
+            <div class="panel telemetry-panel">
+                <div class="panel-header-row">
+                    <h3 class="panel-title">TELEMETRY GRAPH (ms)</h3>
+                    <button class="btn-clear" id="btn-clear-stats">RESET DATA</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="telemetry-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="panel settings-panel">
+                <h3 class="panel-title">SYSTEM PREFERENCES</h3>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-name">Engine Audio Synthesizer</span>
+                            <span class="setting-desc">Simulate V10 F1 engine revs and gear changes</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-engine" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-name">Starting Beeps</span>
+                            <span class="setting-desc">Audio feedback when each red light pod lights up</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-beeps" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-name">Device Vibration</span>
+                            <span class="setting-desc">Haptic feedback on reaction event (if supported)</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-vibrate" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span class="setting-name">Input Trigger</span>
+                            <span class="setting-desc">Choose which key triggers reaction</span>
+                        </div>
+                        <select class="custom-select" id="select-input">
+                            <option value="space">Spacebar Only</option>
+                            <option value="any">Any Keyboard Key</option>
+                            <option value="click">Mouse/Touch Only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div>F1 Starting Lights Gantry Simulator • Engineered with Web Audio API</div>
+            <div>Antigravity Engine v2.0</div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

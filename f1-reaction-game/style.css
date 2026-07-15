@@ -1,0 +1,704 @@
+/* ==========================================================================
+   F1 Reaction Game - Design System & Styling
+   ========================================================================== */
+
+:root {
+    --bg-color: #0b0b0d;
+    --panel-bg: rgba(20, 20, 25, 0.7);
+    --panel-border: rgba(255, 255, 255, 0.05);
+    
+    /* Neon Colors */
+    --f1-red: #e10600;
+    --f1-red-glow: rgba(225, 6, 0, 0.6);
+    --neon-green: #00e676;
+    --neon-green-glow: rgba(0, 230, 118, 0.4);
+    --neon-cyan: #00e5ff;
+    --neon-cyan-glow: rgba(0, 229, 255, 0.4);
+    --neon-orange: #ff9100;
+    --neon-orange-glow: rgba(255, 145, 0, 0.4);
+    
+    /* Neutral Colors */
+    --text-primary: #f5f5f7;
+    --text-muted: #888890;
+    --text-dark: #09090b;
+    
+    /* Layout */
+    --border-radius: 12px;
+    --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    /* Carbon Fiber Texture Overlay */
+    background-image: 
+        radial-gradient(circle at center, rgba(16, 16, 22, 0.4) 0%, rgba(5, 5, 8, 0.9) 100%),
+        linear-gradient(45deg, #121216 25%, transparent 25%), 
+        linear-gradient(-45deg, #121216 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #121216 75%), 
+        linear-gradient(-45deg, transparent 75%, #121216 75%);
+    background-size: 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+    background-position: center, 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+/* Retro Telemetry Screen Effects */
+.scanline {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.007) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.007) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+/* Container Structure */
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 10;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 16px;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.red-accent {
+    color: var(--f1-red);
+    text-shadow: 0 0 10px var(--f1-red-glow);
+}
+
+.status-badge {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px 12px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-dot.green {
+    background-color: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+}
+
+.status-dot.orange {
+    background-color: var(--neon-orange);
+    box-shadow: 0 0 8px var(--neon-orange);
+    animation: flash 0.5s infinite alternate;
+}
+
+.status-dot.red {
+    background-color: var(--f1-red);
+    box-shadow: 0 0 8px var(--f1-red);
+}
+
+@keyframes flash {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Gantry Section */
+.gantry-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 10px 0;
+}
+
+.gantry-girder {
+    width: 90%;
+    height: 12px;
+    background: linear-gradient(180deg, #2a2a30 0%, #151518 100%);
+    border-bottom: 2px solid #000;
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.gantry-lights {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    max-width: 700px;
+    margin-top: -2px; /* Connect to girder */
+}
+
+/* FIA Start Light Pods (5 pods) */
+.light-pod {
+    background: linear-gradient(180deg, #1e1e24 0%, #0d0d0f 100%);
+    border: 3px solid #050507;
+    width: 65px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px 6px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.05);
+    position: relative;
+}
+
+/* Little brackets attaching pods to girder */
+.light-pod::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 8px;
+    background-color: #121215;
+    border: 2px solid #000;
+}
+
+/* LED styling */
+.led {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #181212;
+    border: 2px solid #050505;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    position: relative;
+    transition: background-color 0.05s ease, box-shadow 0.05s ease;
+}
+
+/* LED glass reflection detail */
+.led::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 3px;
+    width: 4px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+/* LED RED ON STATE */
+.light-pod.on .led-red {
+    background-color: #ff0000;
+    border-color: #ff5252;
+    box-shadow: 
+        0 0 12px #ff0000, 
+        0 0 24px #ff0000, 
+        0 0 40px #ff0000, 
+        inset 0 2px 2px rgba(255, 255, 255, 0.6);
+}
+
+/* Screen Section */
+.screen-section {
+    width: 100%;
+}
+
+.reaction-screen {
+    width: 100%;
+    min-height: 260px;
+    background: radial-gradient(100% 100% at center, rgba(30, 30, 38, 0.9) 0%, rgba(18, 18, 22, 0.95) 100%);
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.reaction-screen:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: radial-gradient(100% 100% at center, rgba(35, 35, 45, 0.9) 0%, rgba(20, 20, 26, 0.95) 100%);
+}
+
+.reaction-screen:active {
+    transform: scale(0.995);
+}
+
+/* State: Sequence (Waiting) */
+.reaction-screen.sequence {
+    border-color: var(--neon-orange);
+    border-style: solid;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 145, 0, 0.15), inset 0 0 40px rgba(255, 145, 0, 0.05);
+}
+
+/* State: React (GREEN TRIGGER) */
+.reaction-screen.react {
+    background: radial-gradient(100% 100% at center, #00c853 0%, #009624 100%);
+    border: 2px solid var(--neon-green);
+    cursor: pointer;
+    box-shadow: 0 0 50px rgba(0, 230, 118, 0.4), inset 0 0 60px rgba(255,255,255,0.2);
+}
+
+.reaction-screen.react h2,
+.reaction-screen.react p,
+.reaction-screen.react svg {
+    color: var(--text-dark) !important;
+}
+
+/* State: Penalty (JUMP START) */
+.reaction-screen.penalty {
+    border: 4px solid var(--f1-red);
+    cursor: pointer;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(225, 6, 0, 0.15),
+        rgba(225, 6, 0, 0.15) 20px,
+        rgba(0, 0, 0, 0.8) 20px,
+        rgba(0, 0, 0, 0.8) 40px
+    );
+    box-shadow: 0 0 40px rgba(225, 6, 0, 0.4);
+    animation: penalty-flash 0.4s infinite alternate;
+}
+
+@keyframes penalty-flash {
+    0% { border-color: var(--f1-red); }
+    100% { border-color: #ff6b6b; }
+}
+
+/* Screen Contents Styling */
+.screen-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    padding: 40px;
+    transition: opacity 0.15s ease;
+}
+
+.icon-pulse {
+    animation: icon-pulse-anim 2s infinite ease-in-out;
+}
+
+@keyframes icon-pulse-anim {
+    0% { transform: scale(1); opacity: 0.6; filter: drop-shadow(0 0 0px var(--f1-red-glow)); }
+    50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 15px var(--f1-red)); }
+    100% { transform: scale(1); opacity: 0.6; filter: drop-shadow(0 0 0px var(--f1-red-glow)); }
+}
+
+.reaction-screen h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.reaction-screen p {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.reaction-screen.react h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    animation: pop-in 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop-in {
+    0% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+}
+
+/* Results Display Screen */
+.screen-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: scale-up-fade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.result-value {
+    font-family: var(--font-mono);
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 30px var(--neon-cyan-glow);
+    display: flex;
+    align-items: baseline;
+}
+
+.ms-unit {
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 6px;
+    letter-spacing: 0;
+}
+
+.driver-grade {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #fff;
+    background: linear-gradient(90deg, var(--f1-red) 0%, #ff4b4b 100%);
+    padding: 6px 20px;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(225, 6, 0, 0.3);
+}
+
+.tip-text {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    animation: flash 1s infinite alternate;
+}
+
+/* Penalty Screen Display */
+.screen-penalty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-align: center;
+    padding: 30px;
+}
+
+.penalty-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--f1-red);
+    text-shadow: 0 0 20px rgba(225, 6, 0, 0.8), 0 0 5px #000;
+    letter-spacing: 4px;
+    animation: shake 0.3s infinite;
+}
+
+.penalty-subtitle {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px #000;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panel Design */
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(16px);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.panel-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--f1-red);
+    padding-left: 10px;
+}
+
+/* Stats Metric Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    height: 100%;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Telemetry Canvas */
+.telemetry-panel {
+    grid-column: span 1;
+}
+
+@media (min-width: 769px) {
+    .telemetry-panel {
+        grid-row: span 2;
+    }
+}
+
+.chart-container {
+    flex-grow: 1;
+    min-height: 220px;
+    position: relative;
+}
+
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.btn-clear {
+    background: rgba(225, 6, 0, 0.1);
+    border: 1px solid rgba(225, 6, 0, 0.3);
+    color: var(--f1-red);
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: all 0.15s ease;
+}
+
+.btn-clear:hover {
+    background: var(--f1-red);
+    color: #fff;
+    box-shadow: 0 0 10px var(--f1-red-glow);
+}
+
+/* Settings Items */
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.setting-item:last-child {
+    border: none;
+    padding-bottom: 0;
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 70%;
+}
+
+.setting-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.setting-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Toggle Switch Styling */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #24242b;
+    transition: .2s;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--text-primary);
+    transition: .2s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--f1-red);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* Dropdown Selector */
+.custom-select {
+    background-color: #1a1a20;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.custom-select:focus {
+    border-color: var(--f1-red);
+}
+
+/* Footer Styling */
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.03);
+    padding-top: 16px;
+}
+
+/* Helpers */
+.hidden {
+    display: none !important;
+}
+
+@keyframes scale-up-fade {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
